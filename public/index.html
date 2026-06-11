@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>匿名 E2EE 聊天室</title>
+  <link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+  <div id="overlay" class="overlay hidden"></div>
+  <div id="join" class="join-card">
+    <h1>匿名 E2EE 聊天室</h1>
+    <p>服务端只转发密文，不保存聊天记录。刷新后历史消息消失。</p>
+    <label>房间名 <input id="room" value="default" maxlength="80" /></label>
+    <label>房间密码 <input id="password" type="password" placeholder="用于派生群聊密钥" /></label>
+    <label>昵称 <input id="nickname" placeholder="留空自动生成" maxlength="64" /></label>
+    <button id="joinBtn">进入聊天室</button>
+  </div>
+
+  <main id="app" class="app hidden">
+    <aside class="sidebar" id="sidebar">
+      <div class="room-head">
+        <div><b id="roomName"></b><small id="myFp"></small></div>
+        <button id="themeBtn">主题</button>
+      </div>
+      <button id="membersToggle">在线成员</button>
+      <div id="members" class="members"></div>
+      <div class="notice">无服务端历史记录；消息、文件在浏览器端加密。</div>
+    </aside>
+    <section class="chat">
+      <header class="topbar">
+        <button id="sideToggle">☰</button>
+        <span id="status">未连接</span>
+        <button id="callRoomAudio">房间语音</button>
+        <button id="callRoomVideo">房间视频</button>
+      </header>
+      <div id="messages" class="messages"></div>
+      <div id="calls" class="calls hidden">
+        <video id="localVideo" autoplay muted playsinline></video>
+        <div id="remoteVideos"></div>
+        <button id="muteBtn">麦克风</button>
+        <button id="camBtn">摄像头</button>
+        <button id="hangupBtn">挂断</button>
+      </div>
+      <form id="composer" class="composer">
+        <input id="file" type="file" hidden />
+        <button type="button" id="fileBtn">📎</button>
+        <textarea id="text" rows="1" placeholder="输入消息，Shift+Enter 换行"></textarea>
+        <button>发送</button>
+      </form>
+    </section>
+  </main>
+  <script src="/app.js" type="module"></script>
+</body>
+</html>
